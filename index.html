@@ -357,12 +357,17 @@
       overflow: hidden;
       padding: 0;
       min-height: 0;
+      position: relative;
     }
 
     .modal-content > .table-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
       overflow: auto;
       -webkit-overflow-scrolling: touch;
-      height: 100%;
     }
 
     .modal-content table {
