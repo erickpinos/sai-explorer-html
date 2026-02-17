@@ -2404,15 +2404,18 @@
     function renderProfileTrades(trades) {
       let html = `<table><thead><tr>
         <th>Time</th><th>Type</th><th>Market</th><th>Direction</th><th>Leverage</th>
-        <th>Open Price</th><th>Close Price</th><th>Collateral</th><th>PnL</th>
+        <th>Open Price</th><th>Close Price</th><th>Collateral</th><th>Volume</th><th>PnL</th>
       </tr></thead><tbody>`;
 
       if (trades.length === 0) {
-        html += '<tr><td colspan="9" style="text-align:center;padding:40px;">No trades found</td></tr>';
+        html += '<tr><td colspan="10" style="text-align:center;padding:40px;">No trades found</td></tr>';
       }
 
       for (const t of trades) {
         const trade = t.trade || {};
+        const collateral = (trade.collateralAmount || 0) / 1e6;
+        const leverage = trade.leverage || 1;
+        const volume = collateral * leverage;
         html += `<tr>
           <td>${formatDate(t.block?.block_ts)}</td>
           <td>${getTradeTypeBadge(t.tradeChangeType)}</td>
@@ -2422,6 +2425,7 @@
           <td>$${formatNumber(trade.openPrice)}</td>
           <td>$${formatNumber(trade.closePrice)}</td>
           <td>${formatUsd(trade.collateralAmount)}</td>
+          <td>$${formatNumber(volume)}</td>
           <td>${formatPnl(t.realizedPnlCollateral)}</td>
         </tr>`;
       }
