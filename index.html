@@ -354,17 +354,19 @@
 
     .modal-content {
       flex: 1 1 0;
+      overflow: hidden;
+      padding: 0;
+      min-height: 0;
+    }
+
+    .modal-content > .table-wrapper {
       overflow: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 0;
+      height: 100%;
     }
 
     .modal-content table {
       font-size: 13px;
-    }
-
-    .modal-content > .table-wrapper {
-      overflow: visible;
     }
 
     .modal-content table thead th {
